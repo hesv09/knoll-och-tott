@@ -1,0 +1,35 @@
+export const siteConfig = {
+  name: "Knoll och Tott Bygg AB",
+  shortName: "Knoll & Tott",
+  orgNumber: "[[ORGANISATIONSNUMMER]]",
+  phone: "08-[[TELEFON]]",
+  email: "info@knollochTott.se",
+  address: "[[GATUADRESS]], [[POSTNUMMER]] Stockholm",
+  url: "https://www.knollochtott.se",
+  description:
+    "Knoll och Tott Bygg AB – köksspecialister i Stockholm. Vi renoverar och monterar kök i Danderyd, Täby, Lidingö, Nacka, Östermalm och Södermalm. Kostnadsfri offert inom 24 h.",
+  areas: [
+    "Danderyd",
+    "Täby",
+    "Lidingö",
+    "Nacka",
+    "Östermalm",
+    "Södermalm",
+    "Stockholm",
+  ],
+  brands: ["IKEA", "Marbodal", "Ballingslöv", "Epoq", "Nordiska Kök"],
+  services: [
+    "Komplett köksrenovering",
+    "Köksmontering",
+    "Platsbyggt snickeri",
+    "El & belysning",
+    "VVS & anslutning",
+    "Golv, kakel & målning",
+  ],
+  socialMedia: {
+    instagram: "[[INSTAGRAM_URL]]",
+    facebook: "[[FACEBOOK_URL]]",
+  },
+  cta: "Begär kostnadsfri offert – svar inom 24 h",
+  responseTime: "inom 24 timmar på vardagar",
+};

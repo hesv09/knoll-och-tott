@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Knoll och Tott Bygg AB – Webbplats
 
-## Getting Started
+Next.js 14-webbplats för Knoll och Tott Bygg AB, köksspecialister i Stockholm.
 
-First, run the development server:
+## Lokal installation
 
 ```bash
+# Installera beroenden
+npm install
+
+# Starta utvecklingsservern
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Öppna [http://localhost:3000](http://localhost:3000) i webbläsaren.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Bygga för produktion
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Miljövariabler
 
-To learn more about Next.js, take a look at the following resources:
+Skapa en `.env.local`-fil i projektets rot:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+# E-postleverantör (Resend rekommenderas)
+# Utan denna nyckel loggas formulärdata till konsolen
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Se `src/app/kontakt/actions.ts` för hur du aktiverar Resend-utskick.
 
-## Deploy on Vercel
+## Deploy till Vercel via GitHub
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Skapa ett nytt GitHub-repo och pusha koden:
+   ```bash
+   git remote add origin https://github.com/DITT-KONTO/knoll-och-tott.git
+   git push -u origin main
+   ```
+2. Gå till [vercel.com](https://vercel.com) → **New Project** → välj ditt repo
+3. Lägg till `RESEND_API_KEY` under **Environment Variables**
+4. Klicka **Deploy**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel detekterar automatiskt Next.js.
+
+## Lägga till ett nytt referensprojekt
+
+Öppna `src/content/projects/index.ts` och lägg till ett objekt i `projects`-arrayen:
+
+```typescript
+{
+  slug: "unikt-slug",           // används i URL:en /referensprojekt/unikt-slug
+  title: "Köksrenovering i Lidingö",
+  location: "Lidingö",
+  area: "15 kvm",
+  year: 2025,
+  budget: "150 000–180 000 kr",
+  description: "Kort beskrivning...",
+  challenge: "Vad var utmaningen...",
+  solution: "Vad vi gjorde...",
+  result: "Vad kunden fick...",
+  services: ["Köksrenovering", "El & belysning"],
+  brand: "Marbodal",
+  imageUrl: "https://images.unsplash.com/photo-XXXXXXX?w=1200&q=80",
+  imageAlt: "Alt-text för bilden",
+  gallery: [{ url: "https://...", alt: "Bildtext" }],
+  featured: true,  // true = visas på startsidan
+},
+```
+
+## Lägga till en ny guide
+
+Öppna `src/content/guides/index.ts` och lägg till ett objekt i `guides`-arrayen:
+
+```typescript
+{
+  slug: "guide-slug",
+  title: "Guidens titel",
+  description: "Kort beskrivning",
+  category: "Planering",
+  readingTime: "6 min",
+  publishedAt: "2025-03-01",
+  updatedAt: "2025-03-01",
+  imageUrl: "https://images.unsplash.com/photo-XXXXXXX?w=1200&q=80",
+  imageAlt: "Alt-text",
+  content: `
+## Rubrik
+
+Brödtext (Markdown-syntax stöds för rubriker, listor och fetstil).
+  `,
+},
+```
+
+## Byta Unsplash-bilder mot riktiga bilder
+
+1. Ladda upp bilden till `/public/images/` eller ett CDN (Cloudinary, etc.)
+2. Byt URL i respektive innehållsfil
+3. Riktmärke: max ~200 kB för listbilder, ~400 kB för hero
+
+## Projektstruktur
+
+```
+src/
+├── app/             # Next.js App Router – en mapp per sida
+├── components/
+│   ├── layout/      # Header, Footer
+│   ├── sections/    # Hero, Faq, ProcessSteps, etc.
+│   └── ui/          # CtaButton, Breadcrumb, StickyCtaBanner
+├── content/         # TypeScript-baserade innehållsfiler
+│   ├── projects/    # Referensprojekt
+│   ├── services/    # Tjänster
+│   ├── guides/      # Guideartiklar
+│   ├── testimonials/
+│   └── team/
+├── lib/             # siteConfig.ts, helpers
+└── types/           # Delade TypeScript-typer
+```
